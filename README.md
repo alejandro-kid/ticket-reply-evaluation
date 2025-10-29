@@ -27,7 +27,7 @@ This application processes CSV files containing customer support tickets and the
 
 ```bash
 git clone <repository-url>
-cd test-espanna
+cd ticket-reply-evaluation
 ```
 
 ### 2. Install Dependencies

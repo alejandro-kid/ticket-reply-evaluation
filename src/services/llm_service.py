@@ -73,20 +73,15 @@ class LLMService:
         # Create tasks for all evaluations
         tasks = [self.evaluate_single(pair) for pair in pairs]
 
-        # Execute with progress bar if requested
+        # Execute with or without progress bar
         if show_progress:
-            results = []
-            for coro in tqdm.as_completed(
-                tasks,
-                total=len(tasks),
+            # Use tqdm to wrap asyncio.gather for progress tracking
+            results = await tqdm.gather(
+                *tasks,
                 desc="Evaluating tickets",
                 unit="ticket",
-            ):
-                result = await coro
-                results.append(result)
-            # Note: tqdm.as_completed returns results in completion order
-            # We need to maintain original order, so let's use gather instead
-            results = await asyncio.gather(*tasks)
+                total=len(tasks),
+            )
         else:
             results = await asyncio.gather(*tasks)
 
